@@ -331,7 +331,6 @@ object CameraDiagnostics {
         ImageFormat.DEPTH16 -> "DEPTH16"
         ImageFormat.DEPTH_POINT_CLOUD -> "DEPTH_POINT_CLOUD"
         ImageFormat.Y8 -> "Y8"
-        ImageFormat.Y16 -> "Y16"
         else -> "Формат $format"
     }
 
@@ -605,7 +604,7 @@ object CameraDiagnostics {
                                 softwareOnly = info.isSoftwareOnly,
                                 widthRange = rangeText(video.supportedWidths),
                                 heightRange = rangeText(video.supportedHeights),
-                                frameRateRange = rates?.let { formatDoubleRange(it) } ?: "Не удалось определить",
+                                frameRateRange = rates?.let { "${it.lower}–${it.upper} FPS" } ?: "Не удалось определить",
                                 profiles = profiles,
                                 fourK30 = encoderModeCheck(video, "4K 30 FPS", FPS_30),
                                 fourK60 = encoderModeCheck(video, "4K 60 FPS", FPS_60),
