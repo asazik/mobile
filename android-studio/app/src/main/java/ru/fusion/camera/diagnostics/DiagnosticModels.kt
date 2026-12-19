@@ -121,7 +121,7 @@ data class DiagnosticReport(
     }.toString(2)
 }
 
-private fun CheckResult.toJson() = JSONObject().apply {
+fun CheckResult.toJson() = JSONObject().apply {
     put("name", name)
     put("status", status.label)
     put("details", details)
